@@ -57,7 +57,7 @@
           "name": "Hotel Núñez Suites",
           "stars": 2,
           "img": "/fotos/alojamientos/bsas/hotel7.jpg",
-          "direccion": "",
+          "direccion": "Núñez 2129",
           "localidad": "Buenos Aires"
         },
         {
@@ -65,7 +65,7 @@
           "name": "Hotel Carrara",
           "stars": 2,
           "img": "/fotos/alojamientos/bsas/hotel8.jpg",
-          "direccion": "",
+          "direccion": "Av. Rivadavia 2307",
           "localidad": "Buenos Aires"
         },
         {
@@ -73,7 +73,7 @@
           "name": "Hotel 8 de Octubre",
           "stars": 3,
           "img": "/fotos/alojamientos/bsas/hotel9.jpg",
-          "direccion": "",
+          "direccion": "Paraguay 1420",
           "localidad": "Buenos Aires"
         },
         {
@@ -81,7 +81,7 @@
           "name": "Two Hotel Buenos Aires",
           "stars": 3,
           "img": "/fotos/alojamientos/bsas/hotel10.jpg",
-          "direccion": "",
+          "direccion": "Moreno 785",
           "localidad": "Buenos Aires"
         },
         {
@@ -89,7 +89,7 @@
           "name": "Hotel Colonial",
           "stars": 3,
           "img": "/fotos/alojamientos/bsas/hotel11.jpg",
-          "direccion": "",
+          "direccion": "24 de Noviembre 229",
           "localidad": "Buenos Aires"
         },
         {
@@ -97,7 +97,7 @@
           "name": "Hotel Crisol Suites Catalinas",
           "stars": 3,
           "img": "/fotos/alojamientos/bsas/hotel12.jpg",
-          "direccion": "",
+          "direccion": "Tucumán 313",
           "localidad": "Buenos Aires"
         },
         {
@@ -113,7 +113,7 @@
           "name": "Cyan Recoleta Hotel",
           "stars": 4,
           "img": "/fotos/alojamientos/bsas/hotel14.jpg",
-          "direccion": "",
+          "direccion": "Junín 1743",
           "localidad": "Buenos Aires"
         },
         {
@@ -129,7 +129,7 @@
           "name": "Hotel BYS Palermo",
           "stars": 4,
           "img": "/fotos/alojamientos/bsas/hotel16.jpg",
-          "direccion": "",
+          "direccion": "Francisco Acuña de Figueroa 1263",
           "localidad": "Buenos Aires"
         },
         {
@@ -137,7 +137,7 @@
           "name": "Hotel Casa Lucía",
           "stars": 5,
           "img": "/fotos/alojamientos/bsas/hotel17.jpg",
-          "direccion": "",
+          "direccion": "Arroyo 841",
           "localidad": "Buenos Aires"
         },
         {
@@ -145,7 +145,7 @@
           "name": "Alvear Palace Hotel",
           "stars": 5,
           "img": "/fotos/alojamientos/bsas/hotel18.jpg",
-          "direccion": "",
+          "direccion": "Av. Alvear 1891",
           "localidad": "Buenos Aires"
         },
         {
@@ -153,15 +153,15 @@
           "name": "NH Gran Hotel Provincial",
           "stars": 5,
           "img": "/fotos/alojamientos/bsas/hotel19.jpg",
-          "direccion": "",
-          "localidad": "Buenos Aires"
+          "direccion": "Av. Peralta Ramos 2502",
+          "localidad": "Mar del Plata"
         },
         {
           "id": "ba-20",
           "name": "Sheraton Buenos Aires Hotel & Convention Center",
           "stars": 5,
           "img": "/fotos/alojamientos/bsas/hotel20.jpg",
-          "direccion": "",
+          "direccion": "San Martín 1225",
           "localidad": "Buenos Aires"
         }
       ]
@@ -207,7 +207,7 @@
           "name": "Hotel Premier Bariloche",
           "stars": 2,
           "img": "/fotos/alojamientos/brc/hotel5.jpg",
-          "direccion": "",
+          "direccion": "Rolando 263",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -239,7 +239,7 @@
           "name": "Hotel Presidente Ski",
           "stars": 3,
           "img": "/fotos/alojamientos/brc/hotel9.jpg",
-          "direccion": "",
+          "direccion": "Av. Gdor. León Quaglia 281",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -255,7 +255,7 @@
           "name": "Best Western Villa Sofia Apart Hotel",
           "stars": 3,
           "img": "/fotos/alojamientos/brc/hotel11.jpg",
-          "direccion": "",
+          "direccion": "Los Pioneros 100",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -263,7 +263,7 @@
           "name": "Hotel Tirol",
           "stars": 3,
           "img": "/fotos/alojamientos/brc/hotel12.jpg",
-          "direccion": "",
+          "direccion": "Libertad 175",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -271,7 +271,7 @@
           "name": "Hotel Cristal",
           "stars": 4,
           "img": "/fotos/alojamientos/brc/hotel13.jpg",
-          "direccion": "",
+          "direccion": "Mitre 355",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -279,7 +279,7 @@
           "name": "Hotel Sol del Nahuel",
           "stars": 4,
           "img": "/fotos/alojamientos/brc/hotel14.jpg",
-          "direccion": "",
+          "direccion": "Av. Bustillo Km 5",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -303,7 +303,7 @@
           "name": "El Casco Art Hotel",
           "stars": 5,
           "img": "/fotos/alojamientos/brc/hotel17.jpg",
-          "direccion": "",
+          "direccion": "Av. Bustillo Km 11,5",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -311,7 +311,7 @@
           "name": "Hotel Charming Luxury Lodge & Private Spa",
           "stars": 5,
           "img": "/fotos/alojamientos/brc/hotel18.jpg",
-          "direccion": "",
+          "direccion": "Av. Bustillo Km 7,5",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -319,7 +319,7 @@
           "name": "Hotel Peñón del Lago",
           "stars": 5,
           "img": "/fotos/alojamientos/brc/hotel19.jpg",
-          "direccion": "",
+          "direccion": "Av. Bustillo Km 13,9",
           "localidad": "San Carlos de Bariloche"
         },
         {
@@ -473,7 +473,7 @@
           "name": "Hotel Solans Libertador",
           "stars": 4,
           "img": "/fotos/alojamientos/ros/hotel13.jpg",
-          "direccion": "",
+          "direccion": "Corrientes 752",
           "localidad": "Rosario"
         },
         {
@@ -489,7 +489,7 @@
           "name": "Amerian Puerto Rosario Hotel",
           "stars": 4,
           "img": "/fotos/alojamientos/ros/hotel15.jpg",
-          "direccion": "",
+          "direccion": "Mitre 1319",
           "localidad": "Rosario"
         },
         {
@@ -497,7 +497,7 @@
           "name": "Puerto Norte Design Hotel",
           "stars": 4,
           "img": "/fotos/alojamientos/ros/hotel16.jpg",
-          "direccion": "",
+          "direccion": "Av. Luis Cándido Carballo 148",
           "localidad": "Rosario"
         },
         {
@@ -505,7 +505,7 @@
           "name": "Hotel Pullman City Center Rosario",
           "stars": 5,
           "img": "/fotos/alojamientos/ros/hotel17.jpg",
-          "direccion": "",
+          "direccion": "Av. Batlle y Ordóñez y Bv. Oroño",
           "localidad": "Rosario"
         },
         {
@@ -513,7 +513,7 @@
           "name": "Ros Tower Hotel",
           "stars": 5,
           "img": "/fotos/alojamientos/ros/hotel18.jpg",
-          "direccion": "",
+          "direccion": "Mitre 299",
           "localidad": "Rosario"
         },
         {

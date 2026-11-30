@@ -1,10 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 
-// Ejemplo de 30 canciones locales
-const tracks = Array.from({ length: 30 }, (_, i) => ({
-  title: `${i + 1} - Canción ${i + 1}`,
-  file: `/songs/${String(i + 1).padStart(2, "0")}-cancion-${i + 1}.mp3`,
-}));
+import { canciones as tracks } from "../data/canciones";
 
 export default function MusicPlayer() {
   const audioRef = useRef(null);
@@ -71,9 +67,19 @@ export default function MusicPlayer() {
 
   return (
     <div className="p-4 bg-gradient-to-br from-gray-900/80 to-gray-800/80 rounded-xl shadow-lg w-full max-w-sm mx-auto flex flex-col items-center gap-3">
-      {/* Título de la canción */}
-      <div className="font-semibold text-white text-center text-sm md:text-base truncate">
-        {tracks[index].title}
+      {/* Tema en dos renglones en negrita (pedido del cliente) */}
+      <div className="w-full text-center text-white font-bold leading-tight">
+        <div className="text-xs text-white/50 font-semibold">
+          BRCconnection.com · Tema {tracks[index].numero}
+        </div>
+        {tracks[index].artista && (
+          <div className="text-sm md:text-base truncate">
+            {tracks[index].artista}
+          </div>
+        )}
+        <div className="text-sm md:text-base truncate">
+          {tracks[index].titulo}
+        </div>
       </div>
 
       {/* Barra de progreso simulada */}
