@@ -1,6 +1,7 @@
 // src/components/Argentinanight.jsx
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { slugDe } from "../data/boliches";
 import TubosBoliches from "./TubosBoliches";
 
 /**
@@ -50,6 +51,7 @@ const cordobaClubs = [
 
 export default function Argentinanight() {
   // modal
+  const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalClub, setModalClub] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -193,7 +195,7 @@ export default function Argentinanight() {
       <TubosBoliches
         title="Villa Carlos Paz at Night"
         clubs={cordobaClubs}
-        onSelect={openModal}
+        onSelect={(c) => navigate(`/boliches/${slugDe(c.name)}`)}
       />
 
       {/* FEATURED ROW (carrusel horizontal simple) */}

@@ -1,6 +1,7 @@
 // src/components/Argentinanight.jsx
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { slugDe } from "../data/boliches";
 import TubosBoliches from "./TubosBoliches";
 
 /**
@@ -125,6 +126,7 @@ const barilocheClubs = [
 
 export default function Argentinanight() {
   // modal
+  const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalClub, setModalClub] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -270,7 +272,7 @@ export default function Argentinanight() {
         clubs={["Cerebro", "Grisu", "Rocket", "Genux", "ByPass"]
           .map((n) => barilocheClubs.find((c) => c.name === n))
           .filter(Boolean)}
-        onSelect={openModal}
+        onSelect={(c) => navigate(`/boliches/${slugDe(c.name)}`)}
       />
 
       {/* TikTok Embed (insertado de forma correcta) */}

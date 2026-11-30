@@ -9,6 +9,7 @@ import Argentinanight from "./components/Argentinanight";
 import Cbanight from "./components/Cbanight";
 import Hospedajes from "./components/Hospedajes";
 import Contacto from "./pages/Contacto";
+import Boliche from "./pages/Boliche";
 import Proximamente from "./pages/Proximamente";
 import { seccionesPendientes } from "./data/secciones";
 
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/cbanight" element={<Cbanight />} />
           <Route path="/hospedajes" element={<Hospedajes />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/boliches/:slug" element={<Boliche />} />
 
           {seccionesPendientes.map((s) => (
             <Route
