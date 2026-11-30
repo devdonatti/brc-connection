@@ -6,8 +6,8 @@ import SidebarLeft from "../components/Layout/SidebarLeft";
 import SidebarRight from "../components/Layout/SidebarRight";
 import Footer from "../components/Layout/Footer";
 import Hero from "../components/Hero";
-import FeaturedGrid from "../components/FeaturedGrid";
-import { banners } from "../data/banners";
+import GrillaRotativa from "../components/GrillaRotativa";
+import { grillaBoliches, grillaHoteles, grillaRestos } from "../data/grillasHome";
 import Logo from "../components/Layout/Logo";
 import MusicPlayer from "../components/MusicPlayer";
 import BannerCard from "../components/BannerCard";
@@ -231,16 +231,24 @@ export default function Home() {
                 <h1>Lo esperaste durante tantos años</h1>
                 <RotatingLogo src="/fotos/logoo.png" size="100px" />
               </div>
-              {/* Sección Destacados */}
-              <div className="rounded p-4 bg-black">
-                <FeaturedGrid items={banners} />
-              </div>
-              <div className="rounded p-4 bg-black">
-                <FeaturedGrid items={banners} />
-              </div>
-              <div className="rounded p-4 bg-black">
-                <FeaturedGrid items={banners} />
-              </div>
+              {/* 3 grillas de 6 tarjetas 30/70 que van cambiando */}
+              <GrillaRotativa
+                titulo="Argentina at Night"
+                link="/argentinanight"
+                items={grillaBoliches}
+              />
+              <GrillaRotativa
+                titulo="Hospedaje"
+                link="/hospedajes"
+                items={grillaHoteles}
+                desfase={1200}
+              />
+              <GrillaRotativa
+                titulo="Restaurant & Resto"
+                link="/restos"
+                items={grillaRestos}
+                desfase={2400}
+              />
               <GroupRotator
                 groups={[
                   {
