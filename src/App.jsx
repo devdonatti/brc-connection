@@ -12,10 +12,14 @@ import Contacto from "./pages/Contacto";
 import Boliche from "./pages/Boliche";
 import Proximamente from "./pages/Proximamente";
 import { seccionesPendientes } from "./data/secciones";
+import { MusicProvider } from "./context/MusicContext";
+import { MusicPlayerGrande } from "./components/MusicPlayer";
 
 export default function App() {
   return (
     <Router>
+      <MusicProvider>
+      <MusicPlayerGrande />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -42,6 +46,7 @@ export default function App() {
           />
         </Routes>
       </Layout>
+      </MusicProvider>
     </Router>
   );
 }
