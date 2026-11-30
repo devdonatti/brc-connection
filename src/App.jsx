@@ -8,6 +8,9 @@ import Resto from "./components/Restos";
 import Argentinanight from "./components/Argentinanight";
 import Cbanight from "./components/Cbanight";
 import Hospedajes from "./components/Hospedajes";
+import Contacto from "./pages/Contacto";
+import Proximamente from "./pages/Proximamente";
+import { seccionesPendientes } from "./data/secciones";
 
 export default function App() {
   return (
@@ -21,6 +24,20 @@ export default function App() {
           <Route path="/argentinanight" element={<Argentinanight />} />
           <Route path="/cbanight" element={<Cbanight />} />
           <Route path="/hospedajes" element={<Hospedajes />} />
+          <Route path="/contacto" element={<Contacto />} />
+
+          {seccionesPendientes.map((s) => (
+            <Route
+              key={s.path}
+              path={s.path}
+              element={<Proximamente title={s.title} />}
+            />
+          ))}
+
+          <Route
+            path="*"
+            element={<Proximamente title="Página no encontrada" />}
+          />
         </Routes>
       </Layout>
     </Router>

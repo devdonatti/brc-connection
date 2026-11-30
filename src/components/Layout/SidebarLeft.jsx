@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { menuItems } from "../../data/menu";
 import BannerCard from "../BannerCard";
+import { Link } from "react-router-dom";
 
 export default function SidebarLeft() {
   const [open, setOpen] = useState(false);
@@ -125,18 +126,18 @@ export default function SidebarLeft() {
               {menuItems.map((i, index) => (
                 <React.Fragment key={i.id}>
                   <li>
-                    <a
-                      href={i.href}
+                    <Link
+                      to={i.href}
                       onClick={() => setOpen(false)} // cerramos drawer al navegar en mobile
                       className="block px-2 py-2 hover:bg-white/10 rounded transition-colors"
                     >
                       {i.label}
-                    </a>
+                    </Link>
                   </li>
 
-                  {/* Línea divisoria entre items */}
+                  {/* Línea divisoria entre items (blanca, pedido del cliente) */}
                   {index < menuItems.length - 1 && (
-                    <hr className="border-t border-white/20 my-1" />
+                    <hr className="border-t border-white/70 my-1" />
                   )}
                 </React.Fragment>
               ))}

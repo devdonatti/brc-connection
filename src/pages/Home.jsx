@@ -14,6 +14,8 @@ import BannerCard from "../components/BannerCard";
 import { menuItems } from "../data/menu"; // para el drawer izquierdo mobile
 import GroupRotator from "../components/GroupRotator";
 import RotatingLogo from "../components/RotatingLogo";
+import { Link } from "react-router-dom";
+import { WHATSAPP_URL } from "../data/secciones";
 export default function Home() {
   const videos = [
     "/videos/keops.mp4",
@@ -153,15 +155,15 @@ export default function Home() {
               <ul className="flex flex-col gap-1">
                 {menuItems.map((item, idx) => (
                   <li key={item.id}>
-                    <a
-                      href={item.href}
+                    <Link
+                      to={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className="block px-3 py-2 rounded hover:bg-gray-100 transition"
+                      className="block px-3 py-2 rounded hover:bg-white/10 transition"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                     {idx < menuItems.length - 1 && (
-                      <hr className="border-t my-1" />
+                      <hr className="border-t border-white/70 my-1" />
                     )}
                   </li>
                 ))}
@@ -195,16 +197,18 @@ export default function Home() {
               <Hero image="/fotos/publicidad/portada.jpg" />
               {/* Barra de enlaces entre Hero y Destacados */}
               <div className=" flex justify-center gap-4 bg-black/30 p-2 rounded shadow text-sm text-white/90">
-                <a
-                  href="#contacto"
+                <Link
+                  to="/contacto"
                   className="px-3 py-1 rounded hover:bg-white/10 transition"
                 >
                   Contacto
-                </a>
+                </Link>
 
                 <a
-                  href="#chat"
-                  className="px-3 py-1 rounded hover:bg-white/10 transition border-l border-white/30 pl-4"
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1 rounded hover:bg-white/10 transition border-l border-white pl-4"
                 >
                   Chat
                 </a>
@@ -398,7 +402,7 @@ export default function Home() {
 
       {/* Botón flotante de WhatsApp */}
       <a
-        href="https://wa.me/1170618004"
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-4 right-4 z-50 bg-green-500 rounded-full p-3 shadow-lg hover:scale-110 transition-transform"

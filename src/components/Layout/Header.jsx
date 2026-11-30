@@ -23,28 +23,28 @@ export default function Header({ mobileOpen, setMobileOpen }) {
       label: "Argentina at Night",
       path: "/argentinanight",
       submenu: [
-        { label: "Bariloche at night", path: "/brcnight" },
-        { label: "Rosario At night", path: "/" },
-        { label: "Villa Carlos Paz At night", path: "/cbanight" },
+        { label: "Bariloche at Night", path: "/brcnight" },
+        { label: "Rosario at Night", path: "/rosarionight" },
+        { label: "Villa Carlos Paz at Night", path: "/cbanight" },
       ],
     },
     {
       label: "Centros Turísticos",
       path: "#",
       submenu: [
-        { label: "Buenos Aires", path: "/" },
-        { label: "Bariloche", path: "/herobanner" },
-        { label: "Rosario", path: "/" },
+        { label: "Buenos Aires", path: "/centros-turisticos/buenos-aires" },
+        { label: "Bariloche", path: "/centros-turisticos/bariloche" },
+        { label: "Rosario", path: "/centros-turisticos/rosario" },
       ],
     },
-    { label: "Restaurante & Resto", path: "/restos" },
+    { label: "Restaurant & Resto", path: "/restos" },
     {
       label: "Regiones de la Argentina",
       path: "#",
       submenu: [
-        { label: "Buenos Aires", path: "/" },
-        { label: "San Carlos de Bariloche", path: "/" },
-        { label: "Rosario", path: "/" },
+        { label: "Buenos Aires", path: "/regiones/buenos-aires" },
+        { label: "San Carlos de Bariloche", path: "/regiones/bariloche" },
+        { label: "Rosario", path: "/regiones/rosario" },
       ],
     },
   ];
@@ -75,11 +75,11 @@ export default function Header({ mobileOpen, setMobileOpen }) {
       <div className="flex justify-center">
         <div className="w-full max-w-[1200px] relative">
           {/* Menú desktop (no cambia) */}
-          <nav className="hidden md:flex w-full text-sm text-white/90 border-y border-white/20 overflow-visible">
+          <nav className="hidden md:flex w-full text-sm text-white/90 border-y border-white overflow-visible">
             {links.map((link, i) => (
               <div
                 key={i}
-                className={`relative flex-1 text-center border-x border-white/20 last:border-r-0 first:border-l-0`}
+                className={`relative flex-1 text-center border-x border-white last:border-r-0 first:border-l-0`}
                 onMouseEnter={() =>
                   link.submenu ? setSubmenuIndex(i) : setSubmenuIndex(null)
                 }

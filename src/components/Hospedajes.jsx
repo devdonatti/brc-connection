@@ -68,12 +68,8 @@ export default function HospedajesBRCConnection() {
                     key={hotel.id}
                     className="bg-white rounded-2xl overflow-hidden shadow hover:shadow-lg transition-transform transform hover:-translate-y-1"
                   >
-                    {/* clic en imagen abre url externa en nueva pestaña */}
-                    <a
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block relative h-44 md:h-36 lg:h-44 w-full bg-gray-100"
-                    >
+                    {/* Imagen sola, sin redirigir a sitios externos (acordado con el cliente 17/10/25) */}
+                    <div className="block relative h-44 md:h-36 lg:h-44 w-full bg-gray-100">
                       <img
                         src={hotel.img}
                         alt={hotel.name}
@@ -83,14 +79,28 @@ export default function HospedajesBRCConnection() {
                       <div className="absolute top-3 left-3 bg-black/70 text-white rounded-full px-3 py-1 text-sm">
                         {hotel.stars}★
                       </div>
-                    </a>
+                      {hotel.travelRock && (
+                        <div className="absolute top-3 right-3 bg-red-600 text-white rounded-full px-3 py-1 text-xs font-semibold">
+                          Travel Rock
+                        </div>
+                      )}
+                    </div>
 
                     <div className="p-4">
-                      <h4 className="font-semibold text-sm truncate">
+                      <h4
+                        className="font-semibold text-sm text-black truncate"
+                        title={hotel.name}
+                      >
                         {hotel.name}
                       </h4>
+                      {hotel.direccion && (
+                        <p className="text-xs text-gray-600 mt-1">
+                          {hotel.direccion}
+                        </p>
+                      )}
                       <p className="text-xs text-gray-500 mt-1">
-                        {hotel.short || `${hotel.stars} estrella(s)`}
+                        {hotel.localidad} · {hotel.stars} estrella
+                        {hotel.stars > 1 ? "s" : ""}
                       </p>
 
                       <div className="mt-3 flex items-center justify-between">
@@ -107,14 +117,6 @@ export default function HospedajesBRCConnection() {
                             </svg>
                           ))}
                         </div>
-
-                        <a
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm px-3 py-1 text-black rounded-lg border border-gray-200 hover:bg-gray-50"
-                        >
-                          Ver detalle
-                        </a>
                       </div>
                     </div>
                   </article>

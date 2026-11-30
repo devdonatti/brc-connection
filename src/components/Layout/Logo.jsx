@@ -2,22 +2,20 @@ import React from "react";
 
 export default function Logo() {
   return (
-    <div className="w-full h-40 bg-black relative">
-      <div className="max-w-[1200px] mx-auto flex items-center justify-between p-2 md:p-4">
+    // Pedido del cliente: "BRCconnection.com" junto, más abajo (cerca del portal) y un poco más chico.
+    <div className="w-full h-32 md:h-36 bg-black relative flex items-end">
+      <div className="w-full max-w-[1200px] mx-auto flex items-end justify-between px-2 pb-2 md:px-4">
         {/* Logo */}
-        <div
-          className="flex justify-center md:justify-start items-center mx-auto md:mx-2 mt-4
-         md:mt-0"
-        >
+        <div className="flex justify-center md:justify-start items-center mx-auto md:mx-2">
           <img
-            className="h-19 w-auto md:h-19" // más chico en mobile
+            className="h-14 w-auto md:h-16"
             src="/fotos/logoo.png"
-            alt="logo principal"
+            alt="BRC"
           />
           <img
-            className="h-10 w-auto -ml-0.5 md:h-16" // más chico en mobile
+            className="h-8 w-auto -ml-2 md:h-12 md:-ml-3"
             src="/fotos/conectt.png"
-            alt="texto logo"
+            alt="connection.com"
           />
         </div>
 
