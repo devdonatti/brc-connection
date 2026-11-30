@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { menuItems } from "../../data/menu";
 
 /**
  * Header ahora acepta props opcionales:
@@ -11,7 +12,8 @@ import { useNavigate } from "react-router-dom";
  */
 export default function Header({ mobileOpen, setMobileOpen }) {
   const [internalOpen, setInternalOpen] = useState(false);
-  const open = typeof mobileOpen === "boolean" ? mobileOpen : internalOpen;
+  const controlado = typeof mobileOpen === "boolean";
+  const open = controlado ? mobileOpen : internalOpen;
   const setOpen =
     typeof setMobileOpen === "function" ? setMobileOpen : setInternalOpen;
 
@@ -111,14 +113,25 @@ export default function Header({ mobileOpen, setMobileOpen }) {
             ))}
           </nav>
 
-          {/* Botón hamburguesa mobile (sigue aquí, pero ahora responde al state externo si se lo pasás) */}
+          {/* Botón de menú mobile: solo en páginas internas (la Home tiene sus propios botones) */}
+          {!controlado && (
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              className="md:hidden flex w-full items-center justify-between border-y border-white px-4 py-3 text-white"
+            >
+              <span className="font-semibold">Menú</span>
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          )}
         </div>
       </div>
 
       {/* MENÚ MÓVIL (drawer acordeón) */}
       <div
         className={`md:hidden transition-[max-height,opacity] duration-300 ease-in-out overflow-hidden ${
-          open ? "max-h-[900px] opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[2400px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <div className="w-full bg-gray-500/95 border-t border-white/5 shadow-md">
@@ -174,17 +187,29 @@ export default function Header({ mobileOpen, setMobileOpen }) {
               </div>
             ))}
 
-            <div className="pt-2 px-3">
-              <button
-                onClick={() => {
-                  navigate("/contacto");
-                  setOpen(false);
-                }}
-                className="w-full py-3 bg-white/5 hover:bg-white/10 rounded text-white text-center"
-              >
-                Contacto
-              </button>
-            </div>
+            {controlado ? (
+              <div className="pt-2 px-3">
+                <button
+                  onClick={() => handleNavigate("/contacto")}
+                  className="w-full py-3 bg-white/5 hover:bg-white/10 rounded text-white text-center"
+                >
+                  Contacto
+                </button>
+              </div>
+            ) : (
+              // En páginas internas no hay menú lateral: se suma acá (incluye Contacto)
+              <div className="mt-2 border-t border-white pt-2">
+                {menuItems.map((item) => (
+                  <button
+                    key={item.id}
+                    className="block w-full text-left py-2.5 px-3 text-base hover:bg-white/10 rounded"
+                    onClick={() => handleNavigate(item.href)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </nav>
         </div>
       </div>

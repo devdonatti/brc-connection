@@ -8,9 +8,6 @@ export default function Footer() {
         {/* Pedido del cliente: su nombre en un lugar visible pero discreto */}
         <div className="text-white/50">Jesús Marcelo Leiser</div>
       </div>
-      <div className="text-sm p-2 text-gray-400 text-center">
-        Desarrollado por MDev
-      </div>
     </footer>
   );
 }
