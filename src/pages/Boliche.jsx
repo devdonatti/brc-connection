@@ -55,9 +55,9 @@ export default function Boliche() {
   const { name, region, regionPath, ciudad, logo, photos, video } = boliche;
   const otros = bolichesDeRegion(region);
   const redes = [
-    boliche.instagram && { href: boliche.instagram, label: "Instagram", Icon: Instagram },
-    boliche.facebook && { href: boliche.facebook, label: "Facebook", Icon: Facebook },
-    boliche.web && { href: boliche.web, label: "Sitio web", Icon: Globe },
+    boliche.instagram && { href: boliche.instagram, label: "Instagram", icon: <Instagram size={16} /> },
+    boliche.facebook && { href: boliche.facebook, label: "Facebook", icon: <Facebook size={16} /> },
+    boliche.web && { href: boliche.web, label: "Sitio web", icon: <Globe size={16} /> },
   ].filter(Boolean);
   const tieneContacto = boliche.direccion || boliche.telefono || redes.length > 0;
 
@@ -121,7 +121,7 @@ export default function Boliche() {
                     <Phone size={16} /> {boliche.telefono}
                   </a>
                 )}
-                {redes.map(({ href, label, Icon }) => (
+                {redes.map(({ href, label, icon }) => (
                   <a
                     key={label}
                     href={href}
@@ -129,7 +129,7 @@ export default function Boliche() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-white"
                   >
-                    <Icon size={16} /> {label}
+                    {icon} {label}
                   </a>
                 ))}
               </div>
