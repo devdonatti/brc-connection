@@ -1,6 +1,7 @@
 // src/components/Argentinanight.jsx
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import TubosBoliches from "./TubosBoliches";
 
 /**
  * Argentinanight — Versión reducida que muestra **solo** Córdoba
@@ -187,6 +188,13 @@ export default function Argentinanight() {
           </div>
         </div>
       </div>
+
+      {/* Tubos de los boliches de Villa Carlos Paz */}
+      <TubosBoliches
+        title="Villa Carlos Paz at Night"
+        clubs={cordobaClubs}
+        onSelect={openModal}
+      />
 
       {/* FEATURED ROW (carrusel horizontal simple) */}
       <section className="mb-10">

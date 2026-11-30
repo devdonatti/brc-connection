@@ -1,6 +1,7 @@
 // src/components/Argentinanight.jsx
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import TubosBoliches from "./TubosBoliches";
 
 /**
  * Argentinanight — Versión Bariloche con embed TikTok funcionando
@@ -262,6 +263,15 @@ export default function Argentinanight() {
           </div>
         </div>
       </div>
+
+      {/* Tubos de los 5 boliches (orden del cliente: Cerebro, Grisu, Rocket, Genux, By Pass) */}
+      <TubosBoliches
+        title="Bariloche at Night"
+        clubs={["Cerebro", "Grisu", "Rocket", "Genux", "ByPass"]
+          .map((n) => barilocheClubs.find((c) => c.name === n))
+          .filter(Boolean)}
+        onSelect={openModal}
+      />
 
       {/* TikTok Embed (insertado de forma correcta) */}
       <TikTokEmbed
