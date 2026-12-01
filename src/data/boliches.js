@@ -73,7 +73,8 @@ export const boliches = [
     regionPath: "/cbanight",
     ciudad: "Villa Carlos Paz",
     logo: "/fotos/boliches/cba/logomr.jpg",
-    photos: fotos("cba", "molinorojo"),
+    // + fotos que mandó el cliente el 16/10/26 (equipo, egresados, pista)
+    photos: [...fotos("cba", "molinorojo"), ...fotos("cba", "molino-2026-", 14)],
     video: "/videos/molino.mp4",
     ...contactoVacio,
   },
@@ -84,7 +85,8 @@ export const boliches = [
     regionPath: "/cbanight",
     ciudad: "Villa Carlos Paz",
     logo: "/fotos/boliches/cba/logokeops.jpg",
-    photos: fotos("cba", "keops"),
+    // + fotos que mandó el cliente el 16/10/26
+    photos: [...fotos("cba", "keops"), ...fotos("cba", "keops-2026-", 17)],
     video: "/videos/keops.mp4",
     ...contactoVacio,
   },
