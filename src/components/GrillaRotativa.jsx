@@ -80,7 +80,7 @@ function Tarjeta({ item }) {
           <div className="text-sm leading-none text-yellow-400">{"★".repeat(item.estrellas || 0)}</div>
         )}
         <span className="line-clamp-3 text-[11px] font-bold leading-tight">{item.nombre}</span>
-        <img src="/fotos/logoo.png" alt="" aria-hidden="true" className="h-8 w-8" />
+        <img src="/fotos/logoo.png" alt="" aria-hidden="true" className="h-auto w-full max-w-[68px]" />
       </div>
 
       {/* 70%: leyenda + foto entera + dirección */}

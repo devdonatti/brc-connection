@@ -46,9 +46,9 @@ export function VideoSeleccionado() {
           </button>
         )}
       </div>
-      <div className="px-3 py-2 text-center font-bold leading-tight">
+      <div className="@container px-3 py-2 text-center font-bold leading-tight">
         {/* Con el video andando el logo baja acá: YouTube no permite tapar su reproductor */}
-        {m.iniciado && <LogoBRC className="mb-1 h-12 md:h-14" />}
+        {m.iniciado && <LogoBRC className="mb-2 h-[17cqw]" />}
         <div className="truncate">{m.tema.artista}</div>
         <div className="truncate">{m.tema.titulo}</div>
       </div>
@@ -59,8 +59,8 @@ export function VideoSeleccionado() {
 // Logo bien visible dentro de la imagen del tema (pedido del cliente, 18/12/26)
 function LogoEnImagen() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center bg-gradient-to-b from-black via-black/75 to-transparent pb-8 pt-3">
-      <LogoBRC className="h-12 sm:h-14 md:h-20" />
+    <div className="@container pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center bg-gradient-to-b from-black via-black/75 to-transparent pb-8 pt-2">
+      <LogoBRC className="h-[19.5cqw]" /> {/* ocupa casi todo el ancho de la imagen */}
     </div>
   );
 }
