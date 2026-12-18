@@ -1,4 +1,5 @@
 import React from "react";
+import LogoBRC from "../LogoBRC";
 
 export default function Logo() {
   return (
@@ -8,16 +9,7 @@ export default function Logo() {
       <div className="w-full max-w-[1200px] mx-auto flex items-end justify-between px-2 pb-4 md:px-4">
         {/* Logo */}
         <div className="flex justify-center md:justify-start items-center mx-auto md:mx-2">
-          <img
-            className="h-14 w-auto md:h-16"
-            src="/fotos/logoo.png"
-            alt="BRC"
-          />
-          <img
-            className="h-8 w-auto -ml-2 md:h-12 md:-ml-3"
-            src="/fotos/conectt.png"
-            alt="connection.com"
-          />
+          <LogoBRC className="h-14 md:h-16" />
         </div>
 
         {/* Selector de idioma desktop */}

@@ -10,6 +10,7 @@ import {
   SkipForward,
 } from "lucide-react";
 import { useMusic } from "../context/MusicContext";
+import LogoBRC from "./LogoBRC";
 
 /**
  * Reproductor con 3 listas de 30 temas (pedido del cliente, 5/12/26).
@@ -31,6 +32,7 @@ export function VideoSeleccionado() {
         className="relative aspect-video w-full bg-cover bg-center"
         style={{ backgroundImage: `url(https://i.ytimg.com/vi/${m.tema.id}/hqdefault.jpg)` }}
       >
+        {!m.iniciado && <LogoEnImagen />}
         {!m.iniciado && (
           <button
             type="button"
@@ -45,9 +47,20 @@ export function VideoSeleccionado() {
         )}
       </div>
       <div className="px-3 py-2 text-center font-bold leading-tight">
+        {/* Con el video andando el logo baja acá: YouTube no permite tapar su reproductor */}
+        {m.iniciado && <LogoBRC className="mb-1 h-12 md:h-14" />}
         <div className="truncate">{m.tema.artista}</div>
         <div className="truncate">{m.tema.titulo}</div>
       </div>
+    </div>
+  );
+}
+
+// Logo bien visible dentro de la imagen del tema (pedido del cliente, 18/12/26)
+function LogoEnImagen() {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center bg-gradient-to-b from-black via-black/75 to-transparent pb-8 pt-3">
+      <LogoBRC className="h-12 sm:h-14 md:h-20" />
     </div>
   );
 }
@@ -97,8 +110,7 @@ function PlayerCard({ grande = false }) {
       {/* Franja negra superior */}
       <div className="flex shrink-0 items-center justify-between gap-2 bg-black px-3 py-2">
         <span className="flex items-center">
-          <img src="/fotos/logoo.png" alt="BRC" className="h-6 md:h-7 w-auto" />
-          <img src="/fotos/conectt.png" alt="connection.com" className="-ml-1 h-4 w-auto" />
+          <LogoBRC className={grande ? "h-10 md:h-12" : "h-8"} />
         </span>
         <button
           type="button"
@@ -110,8 +122,8 @@ function PlayerCard({ grande = false }) {
           {grande ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
         </button>
       </div>
-      <div className="flex shrink-0 justify-center bg-[#212121]">
-        <img src="/fotos/logos-boliches/youtube-music.png" alt="YouTube Music" className="h-9 w-auto" />
+      <div className="flex shrink-0 justify-center bg-black">
+        <img src="/fotos/logos-boliches/youtube-music-negro.png" alt="YouTube Music" className="h-9 w-auto" />
       </div>
 
       <div className={grande ? "grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[3fr_2fr] md:overflow-hidden" : ""}>
@@ -119,9 +131,11 @@ function PlayerCard({ grande = false }) {
           {grande && (
             <div
               ref={m.setSlotGrande}
-              className="aspect-video w-full bg-black bg-cover bg-center"
+              className="relative aspect-video w-full bg-black bg-cover bg-center"
               style={{ backgroundImage: `url(https://i.ytimg.com/vi/${t.id}/hqdefault.jpg)` }}
-            />
+            >
+              {!m.iniciado && <LogoEnImagen />}
+            </div>
           )}
 
           {/* Listas */}
