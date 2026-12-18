@@ -1,12 +1,11 @@
 import React from "react";
 import Home from "./pages/Home";
-import Brcnight from "./components/Brcnight";
+import Noche from "./pages/Noche";
+import TikTokBariloche from "./components/TikTokEmbed";
 import Layout from "./components/Layout/Layout";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HeroBanner from "./pages/HeroBanner";
 import Resto from "./components/Restos";
-import Argentinanight from "./components/Argentinanight";
-import Cbanight from "./components/Cbanight";
 import Hospedajes from "./components/Hospedajes";
 import Contacto from "./pages/Contacto";
 import Boliche from "./pages/Boliche";
@@ -23,14 +22,15 @@ export default function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/brcnight" element={<Brcnight />} />
+          <Route path="/brcnight" element={<Noche region="Bariloche at Night"><TikTokBariloche /></Noche>} />
           <Route path="/herobanner" element={<HeroBanner />} />
           <Route path="/restos" element={<Resto />} />
-          <Route path="/argentinanight" element={<Argentinanight />} />
-          <Route path="/cbanight" element={<Cbanight />} />
+          <Route path="/argentinanight" element={<Noche />} />
+          <Route path="/cbanight" element={<Noche region="Villa Carlos Paz at Night" />} />
           <Route path="/hospedajes" element={<Hospedajes />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/boliches/:slug" element={<Boliche />} />
+          <Route path="/restos/:slug" element={<Boliche tipo="resto" />} />
 
           {seccionesPendientes.map((s) => (
             <Route

@@ -3,8 +3,9 @@ import React from "react";
 export default function Logo() {
   return (
     // Pedido del cliente: "BRCconnection.com" junto, más abajo (cerca del portal) y un poco más chico.
-    <div className="w-full h-32 md:h-36 bg-black relative flex items-end">
-      <div className="w-full max-w-[1200px] mx-auto flex items-end justify-between px-2 pb-2 md:px-4">
+    // La franja de abajo lo separa del portal (3/12/26).
+    <div className="relative mb-3 flex h-32 w-full items-end border-b-[6px] border-gray-400 bg-black md:h-36">
+      <div className="w-full max-w-[1200px] mx-auto flex items-end justify-between px-2 pb-4 md:px-4">
         {/* Logo */}
         <div className="flex justify-center md:justify-start items-center mx-auto md:mx-2">
           <img

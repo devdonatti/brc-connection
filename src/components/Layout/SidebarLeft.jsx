@@ -114,7 +114,7 @@ export default function SidebarLeft() {
           </div>
 
           {/* Caja del menú */}
-          <div className="bg-black/60 p-3 rounded shadow-inner text-sm text-white/90 flex flex-col gap-3">
+          <div className="bg-black/60 p-3 rounded border-4 border-black shadow-inner text-sm text-white/90 flex flex-col gap-3">
             {/* Input de búsqueda */}
             <input
               placeholder="Buscar..."

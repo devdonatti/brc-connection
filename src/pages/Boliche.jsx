@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -7,7 +7,6 @@ import {
   Globe,
   Instagram,
   MapPin,
-  Phone,
   Play,
   X,
 } from "lucide-react";
@@ -16,22 +15,29 @@ import Header from "../components/Layout/Header";
 import Footer from "../components/Layout/Footer";
 import TubosBoliches from "../components/TubosBoliches";
 import Proximamente from "./Proximamente";
-import { bolichePorSlug, bolichesDeRegion } from "../data/boliches";
+import FotoEntera from "../components/FotoEntera";
+import TarjetaLugar from "../components/TarjetaLugar";
+import { bolichePorSlug, bolichesDeRegion, direccionCompleta } from "../data/boliches";
+import { useMusic } from "../context/MusicContext";
+import { restoPorSlug, restos } from "../data/restos";
+
+const FOTOS_POR_TANDA = 12;
 
 /**
- * Página propia de cada boliche (pedido del cliente, 30/3/26 y 2/10/26):
- * logo, dirección, teléfono, redes, fotos agrandadas cubriendo el espacio
- * y video con el símbolo de play seguido del nombre del boliche.
+ * Página propia de cada boliche (/boliches/:slug) y restaurante (/restos/:slug):
+ * logo, dirección (sin teléfono, pedido del 4/12/26), video y fotos enteras.
  */
-export default function Boliche() {
+export default function Boliche({ tipo = "boliche" }) {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const boliche = bolichePorSlug(slug);
+  const esResto = tipo === "resto";
+  const boliche = esResto ? restoPorSlug(slug) : bolichePorSlug(slug);
+  const [cuantas, setCuantas] = useState(FOTOS_POR_TANDA);
   const [foto, setFoto] = useState(null); // índice de la foto abierta en grande
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setFoto(null);
+    setCuantas(FOTOS_POR_TANDA);
   }, [slug]);
 
   useEffect(() => {
@@ -50,16 +56,16 @@ export default function Boliche() {
     };
   }, [foto, boliche]);
 
-  if (!boliche) return <Proximamente title="Boliche no encontrado" />;
+  if (!boliche) return <Proximamente title="Página no encontrada" />;
+  if (!boliche.photos.length) return <Proximamente title={boliche.name} />;
 
-  const { name, region, regionPath, ciudad, logo, photos, video } = boliche;
-  const otros = bolichesDeRegion(region);
+  const { name, region, regionPath, logo, photos, video, iframe } = boliche;
+  const otros = esResto ? restos.filter((r) => r.slug !== slug) : bolichesDeRegion(region);
   const redes = [
     boliche.instagram && { href: boliche.instagram, label: "Instagram", icon: <Instagram size={16} /> },
     boliche.facebook && { href: boliche.facebook, label: "Facebook", icon: <Facebook size={16} /> },
     boliche.web && { href: boliche.web, label: "Sitio web", icon: <Globe size={16} /> },
   ].filter(Boolean);
-  const tieneContacto = boliche.direccion || boliche.telefono || redes.length > 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-black">
@@ -73,20 +79,14 @@ export default function Boliche() {
       </div>
 
       <main className="flex-1 w-full flex justify-center px-4">
-        <div className="w-full max-w-[1100px] border-x border-b border-white/70 bg-neutral-950">
+        <div className="w-full max-w-[1100px] border-4 border-gray-400 bg-neutral-950">
           {/* Portada: primera foto a todo el ancho */}
           <section className="relative h-64 md:h-[420px] overflow-hidden">
-            <img
-              src={photos[0]}
-              alt={name}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+            <FotoEntera src={photos[0]} alt={name} className="h-full w-full" />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 flex items-end gap-4 p-4 md:p-8">
-              <div className="h-20 w-20 md:h-32 md:w-32 shrink-0 rounded-full p-[3px] bg-gradient-to-b from-gray-100 via-gray-500 to-gray-300">
-                <div className="h-full w-full rounded-full bg-white overflow-hidden">
-                  <img src={logo} alt={`Logo ${name}`} className="h-full w-full object-contain p-1" />
-                </div>
+              <div className="flex h-20 w-24 shrink-0 items-center rounded-xl border-4 border-gray-300 bg-black p-2 md:h-32 md:w-40">
+                <img src={logo} alt={`Logo ${name}`} className="h-full w-full object-contain" />
               </div>
               <div className="min-w-0">
                 <Link
@@ -98,30 +98,23 @@ export default function Boliche() {
                 <h1 className="text-3xl md:text-5xl font-extrabold leading-tight drop-shadow-lg">
                   {name}
                 </h1>
-                <div className="mt-1 flex items-center gap-2 text-sm text-white/80">
-                  <span className="h-2.5 w-2.5 rounded-full bg-green-400 shadow-[0_0_10px_#4ade80]" />
-                  <span className="font-bold tracking-[0.2em] text-green-400 text-xs">ONLINE</span>
-                  <span className="text-white/60">· {ciudad}</span>
-                </div>
+                {!esResto && (
+                  <div className="mt-1 flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-green-400 shadow-[0_0_10px_#4ade80]" />
+                    <span className="text-xs font-bold tracking-[0.2em] text-green-400">ONLINE</span>
+                  </div>
+                )}
               </div>
             </div>
           </section>
 
           {/* Contacto */}
-          <section className="grid gap-3 border-y border-white/70 p-4 md:grid-cols-[1fr_auto] md:items-center md:px-8">
-            {tieneContacto ? (
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
-                {boliche.direccion && (
-                  <span className="flex items-center gap-2">
-                    <MapPin size={16} /> {boliche.direccion}, {ciudad}
-                  </span>
-                )}
-                {boliche.telefono && (
-                  <a href={`tel:${boliche.telefono}`} className="flex items-center gap-2 hover:text-white">
-                    <Phone size={16} /> {boliche.telefono}
-                  </a>
-                )}
-                {redes.map(({ href, label, icon }) => (
+          <section className="grid gap-3 border-y-4 border-gray-400 p-4 md:grid-cols-[1fr_auto] md:items-center md:px-8">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white md:text-base">
+              <span className="flex items-center gap-2">
+                <MapPin size={18} className="shrink-0" /> {direccionCompleta(boliche)}
+              </span>
+              {redes.map(({ href, label, icon }) => (
                   <a
                     key={label}
                     href={href}
@@ -132,12 +125,7 @@ export default function Boliche() {
                     {icon} {label}
                   </a>
                 ))}
-              </div>
-            ) : (
-              <p className="flex items-center gap-2 text-sm text-white/70">
-                <MapPin size={16} /> {ciudad}
-              </p>
-            )}
+            </div>
             <Link
               to="/contacto"
               className="justify-self-start md:justify-self-end rounded border border-white/60 px-4 py-2 text-sm font-semibold hover:bg-white/10 transition"
@@ -152,38 +140,58 @@ export default function Boliche() {
           {/* Galería: fotos agrandadas cubriendo el espacio */}
           <section className="p-4 md:p-8">
             <h2 className="mb-4 text-xl md:text-2xl font-bold">Fotos</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] md:auto-rows-[200px] gap-2">
-              {photos.map((src, i) => (
+            <div className="columns-1 gap-3 sm:columns-2 lg:columns-3">
+              {photos.slice(0, cuantas).map((src, i) => (
                 <button
                   key={src}
                   type="button"
                   onClick={() => setFoto(i)}
-                  className={`group relative overflow-hidden rounded cursor-pointer ${
-                    i === 0 ? "col-span-2 row-span-2" : ""
-                  }`}
+                  className="mb-3 block w-full cursor-pointer break-inside-avoid overflow-hidden rounded border-4 border-gray-400 transition hover:border-white"
                   aria-label={`Ver foto ${i + 1} de ${name}`}
                 >
-                  <img
-                    src={src}
-                    alt={`${name} foto ${i + 1}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <img src={src} alt={`${name} foto ${i + 1}`} className="block h-auto w-full" />
                 </button>
               ))}
             </div>
+            {cuantas < photos.length && (
+              <div className="mt-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setCuantas((c) => c + FOTOS_POR_TANDA)}
+                  className="rounded border-2 border-white px-6 py-2 font-semibold transition hover:bg-white/10"
+                >
+                  Ver más fotos ({photos.length - cuantas})
+                </button>
+              </div>
+            )}
           </section>
 
-          {/* Otros boliches de la misma región */}
-          {otros.length > 1 && (
-            <section className="px-4 pb-4 md:px-8">
-              <TubosBoliches
-                title={region}
-                clubs={otros}
-                onSelect={(c) => navigate(`/boliches/${c.slug}`)}
+          {iframe && (
+            <section className="flex justify-center px-4 pb-8">
+              <iframe
+                src={iframe}
+                title={`Video de ${name}`}
+                width="267"
+                height="476"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
               />
             </section>
           )}
+
+          {/* Otros boliches de la misma región */}
+          <section className="px-4 pb-8 md:px-8">
+            {esResto ? (
+              <div className="grid gap-5 sm:grid-cols-2">
+                {otros.map((r) => (
+                  <TarjetaLugar key={r.slug} lugar={r} />
+                ))}
+              </div>
+            ) : (
+              <TubosBoliches title={region} clubs={otros} />
+            )}
+          </section>
         </div>
       </main>
 
@@ -242,6 +250,7 @@ export default function Boliche() {
 function VideoBoliche({ src, name, poster }) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const musica = useMusic();
 
   return (
     <section className="p-4 md:px-8 md:pt-8 md:pb-0">
@@ -253,6 +262,7 @@ function VideoBoliche({ src, name, poster }) {
           controls={playing}
           playsInline
           className="h-full w-full object-cover"
+          onPlay={musica.pausar} // que no suenen las dos cosas a la vez
           onEnded={() => setPlaying(false)}
         />
         {!playing && (

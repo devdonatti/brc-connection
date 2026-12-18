@@ -329,42 +329,6 @@
           "img": "/fotos/alojamientos/brc/hotel20.jpg",
           "direccion": "",
           "localidad": "San Carlos de Bariloche"
-        },
-        {
-          "id": "brc-21",
-          "name": "Hotel Travel Rock",
-          "stars": 5,
-          "img": "/fotos/alojamientos/brc/travel/travel25.jpg",
-          "direccion": "",
-          "localidad": "San Carlos de Bariloche",
-          "travelRock": true
-        },
-        {
-          "id": "brc-22",
-          "name": "Hotel Travel Rock",
-          "stars": 5,
-          "img": "/fotos/alojamientos/brc/travel/travel26.jpg",
-          "direccion": "",
-          "localidad": "San Carlos de Bariloche",
-          "travelRock": true
-        },
-        {
-          "id": "brc-23",
-          "name": "Hotel Travel Rock",
-          "stars": 5,
-          "img": "/fotos/alojamientos/brc/travel/travel27.jpg",
-          "direccion": "",
-          "localidad": "San Carlos de Bariloche",
-          "travelRock": true
-        },
-        {
-          "id": "brc-24",
-          "name": "Hotel Travel Rock",
-          "stars": 5,
-          "img": "/fotos/alojamientos/brc/travel/travel28.jpg",
-          "direccion": "",
-          "localidad": "San Carlos de Bariloche",
-          "travelRock": true
         }
       ]
     },

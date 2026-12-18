@@ -12,74 +12,93 @@ import {
 import { useMusic } from "../context/MusicContext";
 
 /**
- * Reproductor "30 grandes éxitos" (pedido del cliente):
- * - Franja negra arriba con BRCconnection.com centrado y ▶ rojo + YouTube en blanco.
- * - Dos tamaños: chico (dentro de la página) y grande (pantalla completa).
- *   La música nunca se corta al pasar de uno a otro.
- * - Dos modos: los 30 temas en orden, o elegir tema por tema.
+ * Reproductor con 3 listas de 30 temas (pedido del cliente, 5/12/26).
+ * - MusicPlayer: controles chicos, van dentro de la página.
+ * - VideoSeleccionado: el cuadro de la Home con la imagen del tema elegido.
+ * - MusicPlayerGrande: pantalla completa con la lista; se monta una sola vez en App.
+ * Los tres manejan el mismo video (ver MusicContext).
  */
-// Versión chica: va dentro de la página (puede haber más de una, comparten el mismo audio)
 export default function MusicPlayer() {
   return <PlayerCard />;
 }
 
-// Versión grande: se monta una sola vez en App, arriba de todas las páginas
-export function MusicPlayerGrande() {
+export function VideoSeleccionado() {
   const m = useMusic();
+  return (
+    <div className="overflow-hidden rounded-lg border-4 border-black bg-black text-white">
+      <div
+        ref={m.setSlotHome}
+        className="relative aspect-video w-full bg-cover bg-center"
+        style={{ backgroundImage: `url(https://i.ytimg.com/vi/${m.tema.id}/hqdefault.jpg)` }}
+      >
+        {!m.iniciado && (
+          <button
+            type="button"
+            onClick={m.toggle}
+            className="absolute inset-0 flex cursor-pointer items-center justify-center bg-black/30 transition hover:bg-black/10"
+            aria-label={`Reproducir ${m.tema.artista} ${m.tema.titulo}`}
+          >
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 shadow-lg">
+              <Play size={30} fill="white" className="ml-1" />
+            </span>
+          </button>
+        )}
+      </div>
+      <div className="px-3 py-2 text-center font-bold leading-tight">
+        <div className="truncate">{m.tema.artista}</div>
+        <div className="truncate">{m.tema.titulo}</div>
+      </div>
+    </div>
+  );
+}
+
+export function MusicPlayerGrande() {
+  const { grande, setGrande } = useMusic();
 
   // Esc cierra la vista grande
   useEffect(() => {
-    if (!m.grande) return;
-    const onKey = (e) => e.key === "Escape" && m.setGrande(false);
+    if (!grande) return;
+    const onKey = (e) => e.key === "Escape" && setGrande(false);
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [m.grande, m]);
+  }, [grande, setGrande]);
 
-  if (!m.grande) return null;
+  if (!grande) return null;
   return (
-    <>
-      {(
-        <div
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/90 p-3 md:p-8"
-          onClick={() => m.setGrande(false)}
-        >
-          <div
-            className="w-full max-w-3xl max-h-full overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <PlayerCard grande />
-          </div>
-        </div>
-      )}
-    </>
+    <div
+      className="fixed inset-0 z-[100000] flex items-center justify-center bg-black/90 p-3 md:p-6"
+      onClick={() => setGrande(false)}
+    >
+      <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+        <PlayerCard grande />
+      </div>
+    </div>
   );
 }
 
 function PlayerCard({ grande = false }) {
   const m = useMusic();
   const t = m.tema;
+  const pildora = (activo) =>
+    `flex items-center gap-1 rounded-full px-3 py-1 ${
+      activo ? "bg-white text-black font-semibold" : "bg-white/10 hover:bg-white/20"
+    }`;
 
   return (
     <div
-      className={`w-full overflow-hidden rounded-xl bg-neutral-900 text-white shadow-lg ring-1 ring-white/30 ${
-        grande ? "flex max-h-[90vh] flex-col" : "max-w-sm mx-auto"
+      className={`w-full overflow-hidden rounded-xl border-4 border-gray-400 bg-neutral-950 text-white shadow-lg ${
+        grande ? "flex max-h-[94vh] flex-col" : "max-w-sm mx-auto"
       }`}
     >
       {/* Franja negra superior */}
-      <div className="flex items-center justify-between gap-2 bg-black px-3 py-2">
-        <span className="flex items-center gap-1 text-[11px] font-bold">
-          <span className="flex h-4 w-6 items-center justify-center rounded bg-red-600">
-            <Play size={10} fill="white" />
-          </span>
-          YouTube
-        </span>
+      <div className="flex shrink-0 items-center justify-between gap-2 bg-black px-3 py-2">
         <span className="flex items-center">
           <img src="/fotos/logoo.png" alt="BRC" className="h-6 md:h-7 w-auto" />
-          <img src="/fotos/conectt.png" alt="connection.com" className="-ml-1 h-4 md:h-5 w-auto" />
+          <img src="/fotos/conectt.png" alt="connection.com" className="-ml-1 h-4 w-auto" />
         </span>
         <button
           type="button"
@@ -91,90 +110,99 @@ function PlayerCard({ grande = false }) {
           {grande ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
         </button>
       </div>
+      <div className="flex shrink-0 justify-center bg-[#212121]">
+        <img src="/fotos/logos-boliches/youtube-music.png" alt="YouTube Music" className="h-9 w-auto" />
+      </div>
 
-      {/* Tema actual: dos renglones en negrita */}
-      <div className={`px-4 text-center font-bold leading-tight ${grande ? "pt-6" : "pt-3"}`}>
-        <div className="text-[11px] font-semibold text-white/50">
-          30 grandes éxitos · Tema {t.numero} de {m.canciones.length}
+      <div className={grande ? "grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[3fr_2fr] md:overflow-hidden" : ""}>
+        <div className={grande ? "min-w-0 md:overflow-y-auto" : ""}>
+          {grande && (
+            <div
+              ref={m.setSlotGrande}
+              className="aspect-video w-full bg-black bg-cover bg-center"
+              style={{ backgroundImage: `url(https://i.ytimg.com/vi/${t.id}/hqdefault.jpg)` }}
+            />
+          )}
+
+          {/* Listas */}
+          <div className="flex flex-wrap justify-center gap-2 px-3 pt-3 text-xs">
+            {m.listas.map((l, n) => (
+              <button key={l.nombre} onClick={() => m.elegirLista(n)} className={pildora(n === m.listaIdx)}>
+                {l.nombre}
+              </button>
+            ))}
+          </div>
+
+          {/* Tema actual: dos renglones en negrita */}
+          <div className="px-4 pt-3 text-center font-bold leading-tight">
+            <div className="text-[11px] font-semibold text-white/60">BRCconnection.com · Tema {t.numero}</div>
+            <div className={`truncate ${grande ? "text-xl" : "text-sm"}`}>{t.artista}</div>
+            <div className={`truncate ${grande ? "text-xl" : "text-sm"}`}>{t.titulo}</div>
+          </div>
+
+          <div className="mx-4 mt-3 h-1 overflow-hidden rounded-full bg-gray-700">
+            <div className="h-full bg-red-600 transition-[width] duration-300" style={{ width: `${m.progreso * 100}%` }} />
+          </div>
+
+          <div className="flex items-center justify-center gap-3 py-3">
+            <button onClick={m.anterior} className="rounded-full p-2 hover:bg-white/10" aria-label="Tema anterior">
+              <SkipBack size={20} />
+            </button>
+            <button
+              onClick={m.toggle}
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600 shadow hover:bg-red-500"
+              aria-label={m.playing ? "Pausa" : "Reproducir"}
+            >
+              {m.playing ? <Pause size={22} fill="white" /> : <Play size={22} fill="white" className="ml-0.5" />}
+            </button>
+            <button onClick={m.siguiente} className="rounded-full p-2 hover:bg-white/10" aria-label="Tema siguiente">
+              <SkipForward size={20} />
+            </button>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2 px-3 pb-3 text-xs">
+            <button onClick={() => m.setModo("orden")} className={pildora(m.modo === "orden")}>
+              <Repeat size={12} /> Los 30 en orden
+            </button>
+            <button
+              onClick={() => {
+                m.setModo("elegir");
+                if (!grande) m.setGrande(true);
+              }}
+              className={pildora(m.modo === "elegir")}
+            >
+              <ListMusic size={12} /> Elegir tema
+            </button>
+          </div>
+
+          {m.error && <div className="pb-2 text-center text-xs text-red-300">{m.error}</div>}
         </div>
-        {t.artista && <div className={`truncate ${grande ? "text-2xl" : "text-sm"}`}>{t.artista}</div>}
-        <div className={`truncate ${grande ? "text-2xl md:text-3xl" : "text-sm md:text-base"}`}>
-          {t.titulo}
-        </div>
+
+        {grande && (
+          <ol className="border-t border-white/30 md:overflow-y-auto md:border-l md:border-t-0">
+            {m.temas.map((c, i) => {
+              const activo = i === m.index;
+              return (
+                <li key={c.id}>
+                  <button
+                    onClick={() => m.irA(i)}
+                    className={`flex w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-white/10 ${
+                      activo ? "bg-white/10 text-red-400" : ""
+                    }`}
+                  >
+                    <span className="w-6 text-right font-mono text-white/50">{c.numero}</span>
+                    <span className="min-w-0 flex-1 font-bold leading-tight">
+                      <span className="block truncate">{c.artista}</span>
+                      <span className="block truncate">{c.titulo}</span>
+                    </span>
+                    {activo && m.playing && <span className="text-xs">▶</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </div>
-
-      {/* Progreso */}
-      <div className="mx-4 mt-3 h-1 overflow-hidden rounded-full bg-gray-700">
-        <div className="h-full bg-red-600 transition-[width] duration-300" style={{ width: `${m.progreso * 100}%` }} />
-      </div>
-
-      {/* Controles */}
-      <div className="flex items-center justify-center gap-3 py-3">
-        <button onClick={m.anterior} className="rounded-full p-2 hover:bg-white/10" aria-label="Tema anterior">
-          <SkipBack size={20} />
-        </button>
-        <button
-          onClick={m.toggle}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600 hover:bg-red-500 shadow"
-          aria-label={m.playing ? "Pausa" : "Reproducir"}
-        >
-          {m.playing ? <Pause size={22} fill="white" /> : <Play size={22} fill="white" className="ml-0.5" />}
-        </button>
-        <button onClick={m.siguiente} className="rounded-full p-2 hover:bg-white/10" aria-label="Tema siguiente">
-          <SkipForward size={20} />
-        </button>
-      </div>
-
-      {/* Modo */}
-      <div className="flex justify-center gap-2 px-4 pb-3 text-xs">
-        <button
-          onClick={() => m.setModo("orden")}
-          className={`flex items-center gap-1 rounded-full px-3 py-1 ${
-            m.modo === "orden" ? "bg-white text-black font-semibold" : "bg-white/10"
-          }`}
-        >
-          <Repeat size={12} /> Los 30 en orden
-        </button>
-        <button
-          onClick={() => {
-            m.setModo("elegir");
-            if (!grande) m.setGrande(true);
-          }}
-          className={`flex items-center gap-1 rounded-full px-3 py-1 ${
-            m.modo === "elegir" ? "bg-white text-black font-semibold" : "bg-white/10"
-          }`}
-        >
-          <ListMusic size={12} /> Elegir tema
-        </button>
-      </div>
-
-      {m.error && <div className="pb-2 text-center text-xs text-white/60">{m.error}</div>}
-
-      {/* Lista de temas: solo en la vista grande */}
-      {grande && (
-        <ol className="min-h-0 flex-1 overflow-y-auto border-t border-white/20">
-          {m.canciones.map((c, i) => {
-            const activo = i === m.index;
-            return (
-              <li key={c.numero}>
-                <button
-                  onClick={() => m.irA(i)}
-                  className={`flex w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-white/10 ${
-                    activo ? "bg-white/10 text-red-400" : ""
-                  }`}
-                >
-                  <span className="w-6 text-right font-mono text-white/50">{c.numero}</span>
-                  <span className="min-w-0 flex-1 font-bold leading-tight">
-                    {c.artista && <span className="block truncate">{c.artista}</span>}
-                    <span className="block truncate">{c.titulo}</span>
-                  </span>
-                  {activo && m.playing && <span className="text-xs">▶</span>}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-      )}
     </div>
   );
 }

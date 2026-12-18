@@ -25,7 +25,7 @@ export default function SidebarRight() {
           <a
             key={i}
             href="#"
-            className="block overflow-hidden rounded bg-black/60 w-full"
+            className="block overflow-hidden rounded border-4 border-black bg-black w-full"
             aria-label={`Publicidad ${i + 1}`}
           >
             <img
@@ -48,7 +48,7 @@ export default function SidebarRight() {
             <a
               key={`a-${i}`}
               href="#"
-              className="inline-block flex-shrink-0 w-40 h-36 rounded bg-black/60 overflow-hidden"
+              className="inline-block flex-shrink-0 w-40 h-36 rounded border-4 border-black bg-black overflow-hidden"
               aria-label={`Publicidad móvil ${i + 1}`}
             >
               <img
@@ -66,7 +66,7 @@ export default function SidebarRight() {
             <a
               key={`b-${i}`}
               href="#"
-              className="inline-block flex-shrink-0 w-40 h-36 rounded bg-black/60 overflow-hidden"
+              className="inline-block flex-shrink-0 w-40 h-36 rounded border-4 border-black bg-black overflow-hidden"
               aria-label={`Publicidad móvil dup ${i + 1}`}
             >
               <img
@@ -81,7 +81,7 @@ export default function SidebarRight() {
         </div>
 
         {/* Estilos específicos (animación contenida) */}
-        <style jsx>{`
+        <style>{`
           /* animación lenta que mueve la pista hacia la izquierda */
           @keyframes slow-scroll {
             0% {

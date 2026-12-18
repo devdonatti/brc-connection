@@ -4,7 +4,7 @@ export default function BannerCard({ item }) {
   const videoRef = useRef(null);
 
   return (
-    <div className="bg-black/50 rounded overflow-hidden shadow-md text-white">
+    <div className="bg-black border-4 border-black rounded overflow-hidden shadow-md text-white">
       {item.video ? (
         <video
           ref={videoRef}

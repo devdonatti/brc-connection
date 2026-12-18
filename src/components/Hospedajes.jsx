@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
 import data from "../data/hoteles.json"; // ajustá la ruta según tu estructura
-import Logo from "./Layout/Logo";
-import { Link } from "react-router-dom";
+import PaginaInterna from "./PaginaInterna";
 
 export default function HospedajesBRCConnection() {
   const provinces = data.provincias || [];
@@ -27,15 +26,7 @@ export default function HospedajesBRCConnection() {
   }, [current]);
 
   return (
-    <section className="max-w-7xl mx-auto p-4">
-      <header className="mb-6">
-        <Link to="/">
-          <Logo />
-        </Link>
-        <p className="text-sm text-gray-500 mt-1">
-          Seleccioná una provincia para ver los hoteles.
-        </p>
-      </header>
+    <PaginaInterna title="Hospedaje" subtitle="Seleccioná una provincia para ver los hoteles">
 
       <nav className="flex gap-2 mb-6 flex-wrap">
         {provinces.map((p) => (
@@ -66,7 +57,7 @@ export default function HospedajesBRCConnection() {
                 {hotels.map((hotel) => (
                   <article
                     key={hotel.id}
-                    className="bg-white rounded-2xl overflow-hidden shadow hover:shadow-lg transition-transform transform hover:-translate-y-1"
+                    className="bg-white rounded-2xl overflow-hidden border-4 border-gray-400 shadow hover:shadow-lg transition-transform transform hover:-translate-y-1"
                   >
                     {/* Imagen sola, sin redirigir a sitios externos (acordado con el cliente 17/10/25) */}
                     <div className="block relative h-44 md:h-36 lg:h-44 w-full bg-gray-100">
@@ -79,12 +70,7 @@ export default function HospedajesBRCConnection() {
                       <div className="absolute top-3 left-3 bg-black/70 text-white rounded-full px-3 py-1 text-sm">
                         {hotel.stars}★
                       </div>
-                      {hotel.travelRock && (
-                        <div className="absolute top-3 right-3 bg-red-600 text-white rounded-full px-3 py-1 text-xs font-semibold">
-                          Travel Rock
-                        </div>
-                      )}
-                    </div>
+                                          </div>
 
                     <div className="p-4">
                       <h4
@@ -126,6 +112,6 @@ export default function HospedajesBRCConnection() {
           );
         })}
       </div>
-    </section>
+    </PaginaInterna>
   );
 }

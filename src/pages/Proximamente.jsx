@@ -18,7 +18,7 @@ export default function Proximamente({ title, children }) {
       </div>
 
       <main className="flex-1 w-full flex justify-center px-4">
-        <section className="w-full max-w-[1100px] border-x border-b border-white/20 bg-neutral-900 px-6 py-16 text-center">
+        <section className="w-full max-w-[1100px] border-4 border-gray-400 bg-neutral-900 px-6 py-16 text-center">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
             {title}
           </h1>

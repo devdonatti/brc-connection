@@ -1,127 +1,91 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 /**
- * "Tubos" de boliches (pedido del cliente, 30/9/26 al 4/10/26):
- * - Los logos van uno al lado del otro dentro de una estructura cromada / plateada.
- * - En reposo están grises, "sin vida".
- * - Al pasar el cursor (o tocar en el celular) el tubo se prende en verde,
- *   se ilumina la línea que lo conecta con el cartel y aparece "ONLINE".
- * - Al hacer clic se va al boliche (onSelect).
- * - El tubo del centro es negro.
+ * "Tubos" de boliches (ajustes del cliente, 3/12 al 7/12/26):
+ * - Logo entero, en color y sin círculo, sobre fondo negro.
+ * - Marco cromado en blancos y grises (sin el "plástico gris" de adentro).
+ * - Al pasar el cursor el tubo se prende en verde y dice ONLINE.
+ * - Al hacer clic se va a la página del boliche.
  *
- * props:
- *  - title: texto del cartel de arriba (ej. "Bariloche at Night")
- *  - clubs: [{ name, logo }]
- *  - onSelect(club): qué pasa al hacer clic
+ * clubs: [{ name, logo, path, proximamente? }]
  */
-export default function TubosBoliches({ title, clubs = [], onSelect }) {
+export default function TubosBoliches({ title, clubs = [] }) {
   const [activo, setActivo] = useState(null);
-  const centro = Math.floor(clubs.length / 2);
+  const navigate = useNavigate();
 
   return (
-    <section className="mb-10" aria-label={`Boliches de ${title}`}>
-      {/* Marco cromado */}
-      <div className="rounded-2xl p-[3px] bg-gradient-to-b from-gray-100 via-gray-500 to-gray-300 shadow-[0_0_25px_rgba(0,0,0,0.6)]">
-        <div className="rounded-2xl bg-black px-3 pt-4 pb-6 md:px-8">
-          {/* Cartel superior */}
-          <div className="mx-auto w-fit rounded-full p-[2px] bg-gradient-to-r from-gray-400 via-gray-100 to-gray-400">
-            <div className="rounded-full bg-neutral-900 px-6 py-1.5 text-center text-sm md:text-base font-bold tracking-wide text-white">
+    <section aria-label={title}>
+      <div className="rounded-2xl bg-gradient-to-b from-white via-gray-500 to-gray-200 p-[6px]">
+        <div className="rounded-xl bg-black px-3 pb-5 pt-4 md:px-5">
+          <div className="mx-auto w-fit rounded-full bg-gradient-to-r from-gray-400 via-white to-gray-400 p-[3px]">
+            <h2 className="rounded-full bg-black px-5 py-1.5 text-center text-sm font-extrabold uppercase tracking-wide text-white md:text-base">
               {title}
-            </div>
+            </h2>
           </div>
 
-          {/* Barra de conexión horizontal */}
-          <div
-            className="relative h-6"
-            style={{
-              marginLeft: `${50 / Math.max(clubs.length, 1)}%`,
-              marginRight: `${50 / Math.max(clubs.length, 1)}%`,
-            }}
-          >
-            <div className="absolute left-0 right-0 bottom-0 h-[3px] rounded bg-gray-700" />
-            <div className="absolute left-1/2 -translate-x-1/2 top-0 h-full w-[3px] bg-gray-700" />
-          </div>
-
-          <div
-            className="grid gap-2 md:gap-5"
-            style={{ gridTemplateColumns: `repeat(${clubs.length}, minmax(0, 1fr))` }}
-          >
-            {clubs.map((club, i) => {
-              const on = activo === club.name;
-              const esCentro = i === centro;
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            {clubs.map((club) => {
+              const on = activo === club.slug;
               return (
-                <div key={club.name} className="flex flex-col items-center">
-                  {/* Línea que conecta el cartel con el tubo: solo se prende si está online */}
+                <button
+                  key={club.slug}
+                  type="button"
+                  onMouseEnter={() => setActivo(club.slug)}
+                  onMouseLeave={() => setActivo(null)}
+                  onFocus={() => setActivo(club.slug)}
+                  onBlur={() => setActivo(null)}
+                  onClick={() => navigate(club.path)}
+                  aria-label={`Ver ${club.name}`}
+                  className="min-w-[88px] max-w-[190px] flex-1 cursor-pointer focus:outline-none"
+                >
                   <div
-                    className={`h-6 w-[3px] transition-colors duration-300 ${
-                      on ? "bg-green-400 shadow-[0_0_8px_#4ade80]" : "bg-gray-700"
+                    className={`rounded-[28px] p-[5px] transition-all duration-300 ${
+                      on
+                        ? "bg-gradient-to-b from-green-200 via-green-500 to-green-300 shadow-[0_0_22px_rgba(74,222,128,0.75)]"
+                        : "bg-gradient-to-b from-white via-gray-500 to-gray-200"
                     }`}
-                  />
-
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActivo(club.name)}
-                    onMouseLeave={() => setActivo(null)}
-                    onFocus={() => setActivo(club.name)}
-                    onBlur={() => setActivo(null)}
-                    onClick={() => onSelect?.(club)}
-                    aria-label={`Ver ${club.name}`}
-                    className="group w-full max-w-[150px] cursor-pointer focus:outline-none"
                   >
-                    {/* Tubo: borde metálico */}
-                    <div
-                      className={`rounded-full p-[3px] transition-all duration-300 ${
-                        on
-                          ? "bg-gradient-to-b from-green-200 via-green-500 to-green-300 shadow-[0_0_22px_rgba(74,222,128,0.75)]"
-                          : "bg-gradient-to-b from-gray-200 via-gray-500 to-gray-300"
-                      }`}
-                    >
-                      <div
-                        className={`relative flex h-36 md:h-56 flex-col items-center justify-between rounded-full py-4 md:py-6 overflow-hidden ${
-                          esCentro ? "bg-black" : "bg-gradient-to-b from-neutral-700 via-neutral-800 to-neutral-700"
+                    <div className="flex h-32 flex-col items-center justify-between rounded-[23px] bg-black px-2 py-3 md:h-36">
+                      <span
+                        className={`h-2.5 w-2.5 rounded-full transition-colors duration-300 ${
+                          on ? "bg-green-400 shadow-[0_0_10px_#4ade80]" : "bg-gray-600"
                         }`}
-                      >
-                        {/* Brillo vertical del tubo */}
-                        <div className="pointer-events-none absolute inset-y-0 left-[18%] w-[14%] bg-white/10 blur-[2px] rounded-full" />
-
-                        {/* Indicador online */}
-                        <span
-                          className={`relative z-10 h-2.5 w-2.5 rounded-full transition-colors duration-300 ${
-                            on ? "bg-green-400 shadow-[0_0_10px_#4ade80]" : "bg-gray-600"
+                      />
+                      {club.logo ? (
+                        <img
+                          src={club.logo}
+                          alt={club.name}
+                          className={`h-16 w-full object-contain transition-transform duration-300 md:h-20 ${
+                            on ? "scale-105" : ""
                           }`}
                         />
-
-                        {/* Logo */}
-                        <div className="relative z-10 flex aspect-square w-[72%] items-center justify-center rounded-full bg-white overflow-hidden">
-                          <img
-                            src={club.logo}
-                            alt={club.name}
-                            className={`h-full w-full object-contain p-1 transition-all duration-300 ${
-                              on ? "grayscale-0 opacity-100 scale-105" : "grayscale opacity-40"
-                            }`}
-                          />
-                        </div>
-
-                        {/* Texto ONLINE */}
-                        <span
-                          className={`relative z-10 text-[10px] md:text-xs font-extrabold tracking-[0.2em] transition-all duration-300 ${
-                            on ? "text-green-400 opacity-100" : "text-gray-500 opacity-0"
-                          }`}
-                        >
-                          ONLINE
+                      ) : (
+                        <span className="text-base font-extrabold uppercase leading-tight text-white">
+                          {club.name}
                         </span>
-                      </div>
+                      )}
+                      <span
+                        className={`text-[10px] font-extrabold transition-opacity duration-300 ${
+                          on ? "opacity-100" : "opacity-0"
+                        } ${
+                          club.proximamente
+                            ? "text-gray-300"
+                            : "tracking-[0.2em] text-green-400 md:text-xs"
+                        }`}
+                      >
+                        {club.proximamente ? "PRÓXIMAMENTE" : "ONLINE"}
+                      </span>
                     </div>
-                  </button>
-
+                  </div>
                   <span
-                    className={`mt-2 text-center text-[11px] md:text-sm font-semibold transition-colors duration-300 ${
-                      on ? "text-green-400" : "text-gray-400"
+                    className={`mt-2 block text-center text-xs font-semibold transition-colors duration-300 ${
+                      on ? "text-green-400" : "text-white"
                     }`}
                   >
                     {club.name}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>

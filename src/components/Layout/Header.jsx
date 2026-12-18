@@ -77,11 +77,11 @@ export default function Header({ mobileOpen, setMobileOpen }) {
       <div className="flex justify-center">
         <div className="w-full max-w-[1200px] relative">
           {/* Menú desktop (no cambia) */}
-          <nav className="hidden md:flex w-full text-sm text-white/90 border-y border-white overflow-visible">
+          <nav className="hidden md:flex w-full text-sm text-white/90 border-4 border-gray-300 overflow-visible">
             {links.map((link, i) => (
               <div
                 key={i}
-                className={`relative flex-1 text-center border-x border-white last:border-r-0 first:border-l-0`}
+                className={`relative flex-1 text-center border-x-2 border-gray-300 last:border-r-0 first:border-l-0`}
                 onMouseEnter={() =>
                   link.submenu ? setSubmenuIndex(i) : setSubmenuIndex(null)
                 }
@@ -119,7 +119,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
               type="button"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
-              className="md:hidden flex w-full items-center justify-between border-y border-white px-4 py-3 text-white"
+              className="md:hidden flex w-full items-center justify-between border-4 border-gray-300 px-4 py-3 text-white"
             >
               <span className="font-semibold">Menú</span>
               {open ? <X size={22} /> : <Menu size={22} />}

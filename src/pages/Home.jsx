@@ -9,33 +9,20 @@ import Hero from "../components/Hero";
 import GrillaRotativa from "../components/GrillaRotativa";
 import { grillaBoliches, grillaHoteles, grillaRestos } from "../data/grillasHome";
 import Logo from "../components/Layout/Logo";
-import MusicPlayer from "../components/MusicPlayer";
+import MusicPlayer, { VideoSeleccionado } from "../components/MusicPlayer";
+import TubosBoliches from "../components/TubosBoliches";
+import { bloquesNoche } from "../data/boliches";
 import BannerCard from "../components/BannerCard";
 import { menuItems } from "../data/menu"; // para el drawer izquierdo mobile
-import GroupRotator from "../components/GroupRotator";
 import RotatingLogo from "../components/RotatingLogo";
 import { Link } from "react-router-dom";
 import { WHATSAPP_URL } from "../data/secciones";
 export default function Home() {
-  const videos = [
-    "/videos/keops.mp4",
-    "/videos/pueblo.mp4",
-    "/videos/molino.mp4",
-    "/videos/khalama.mp4",
-  ];
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-
   // estado para drawer izquierdo (menu lateral reutilizado)
   const [menuOpen, setMenuOpen] = useState(false);
 
   // estado para el drawer del Header (menu de la derecha)
   const [headerMenuOpen, setHeaderMenuOpen] = useState(false);
-
-  const handleVideoEnd = () => {
-    // Avanzar al siguiente video o volver al primero si termina el último
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % videos.length);
-  };
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
@@ -193,7 +180,7 @@ export default function Home() {
             </div>
 
             {/* Main */}
-            <main className="order-2 lg:order-1">
+            <main className="order-2 min-w-0 lg:order-1">
               <Hero image="/fotos/publicidad/portada.jpg" />
               {/* Barra de enlaces entre Hero y Destacados */}
               <div className=" flex justify-center gap-4 bg-black/30 p-2 rounded shadow text-sm text-white/90">
@@ -213,23 +200,19 @@ export default function Home() {
                   Chat
                 </a>
               </div>
-              {/* Banners: 2/3 + 1/3 */}
-              <div className="grid grid-cols-3 mt-2 gap-2 pb-2">
-                <div className="col-span-3">
-                  <video
-                    key={currentIndex}
-                    src={videos[currentIndex]}
-                    autoPlay
-                    muted
-                    playsInline
-                    onEnded={handleVideoEnd}
-                    className="w-full h-auto rounded-lg object-cover"
-                  />
-                </div>
+              {/* Imagen / video del tema elegido en las listas de 30 */}
+              <div className="my-2">
+                <VideoSeleccionado />
               </div>
               <div className=" flex items-center justify-center gap-4 bg-white p-2 rounded shadow text-xl text-black">
                 <h1>Lo esperaste durante tantos años</h1>
                 <RotatingLogo src="/fotos/logoo.png" size="100px" />
+              </div>
+              {/* Tubos: Villa Carlos Paz, Bariloche y el resto del país */}
+              <div className="mb-4 space-y-4">
+                {bloquesNoche.map((b) => (
+                  <TubosBoliches key={b.region} title={b.region} clubs={b.clubs} />
+                ))}
               </div>
               {/* 3 grillas de 6 tarjetas 30/70 que van cambiando */}
               <GrillaRotativa
@@ -249,144 +232,8 @@ export default function Home() {
                 items={grillaRestos}
                 desfase={2400}
               />
-              <GroupRotator
-                groups={[
-                  {
-                    id: "restos-sport",
-                    logo: "/fotos/logoo.jpg",
-                    title: "Agencia de viajes",
-                    altPrefix: "Restaurante",
-                    link: "/restos",
-                    images: [
-                      "/fotos/boliches/brc/travel.jpg",
-                      "/fotos/alojamientos/brc/travel/travel1.jpg",
-                      "/fotos/alojamientos/brc/travel/travel2.jpg",
-                      "/fotos/alojamientos/brc/travel/travel3.jpg",
-                      "/fotos/alojamientos/brc/travel/travel4.jpg",
-                      "/fotos/alojamientos/brc/travel/travel4.jpg",
-                    ],
-                  },
-                ]}
-                imageInterval={3000}
-                cyclesPerGroup={1}
-                pauseOnHover={true}
-                showControls={true}
-              />
-              <GroupRotator
-                groups={[
-                  {
-                    id: "hoteles-brc",
-                    logo: "/fotos/boliches/brc/travel.jpg",
-                    title: "Hoteles",
-                    altPrefix: "Hotel",
-                    link: "/hospedajes",
-                    images: [
-                      "/fotos/alojamientos/brc/travel/travel1.jpg",
-                      "/fotos/alojamientos/brc/travel/travel2.jpg",
-                      "/fotos/alojamientos/brc/travel/travel3.jpg",
-                      "/fotos/alojamientos/brc/travel/travel4.jpg",
-                      "/fotos/alojamientos/brc/travel/travel4.jpg",
-                      "/fotos/alojamientos/brc/travel/travel5.jpg",
-                      "/fotos/alojamientos/brc/travel/travel6.jpg",
-                      "/fotos/alojamientos/brc/travel/travel7.jpg",
-                      "/fotos/alojamientos/brc/travel/travel8.jpg",
-                      "/fotos/alojamientos/brc/travel/travel9.jpg",
-                      "/fotos/alojamientos/brc/travel/travel10.jpg",
-                      "/fotos/alojamientos/brc/travel/travel11.jpg",
-                      "/fotos/alojamientos/brc/travel/travel12.jpg",
-                      "/fotos/alojamientos/brc/travel/travel13.jpg",
-                      "/fotos/alojamientos/brc/travel/travel14.jpg",
-                      "/fotos/alojamientos/brc/travel/travel15.jpg",
-                      "/fotos/alojamientos/brc/travel/travel16.jpg",
-                    ],
-                  },
-                  {
-                    id: "restos-fellini",
-                    logo: "/fotos/restos/fellini/fellini1.jpg",
-                    title: "Restaurantes - Fellini",
-                    altPrefix: "Restaurante",
-                    link: "/restos",
-                    images: [
-                      "/fotos/restos/fellini/fellini2.jpg",
-                      "/fotos/restos/fellini/fellini3.jpg",
-                      "/fotos/restos/fellini/fellini4.jpg",
-                      "/fotos/restos/fellini/fellini5.jpg",
-                    ],
-                  },
-                  {
-                    id: "restos-sport",
-                    logo: "/fotos/restos/sport/sport1.jpg",
-                    title: "Restaurante - Paso Sport",
-                    altPrefix: "Restaurante",
-                    link: "/restos",
-                    images: [
-                      "/fotos/restos/sport/sport1.jpg",
-                      "/fotos/restos/sport/sport2.jpg",
-                      "/fotos/restos/sport/sport3.jpg",
-                      "/fotos/restos/sport/sport4.jpg",
-                    ],
-                  },
-                  {
-                    id: "boliches-brc",
-                    logo: "/fotos/boliches/brc/travel.jpg",
-                    title: "Boliches",
-                    altPrefix: "Boliche",
-                    link: "/brcnight",
-                    images: [
-                      "/fotos/boliches/brc/genux1.jpg",
-                      "/fotos/boliches/brc/grisu1.jpg",
-                      "/fotos/boliches/brc/bypass1.jpg",
-                      "/fotos/boliches/brc/rocket2.jpg",
-                      "/fotos/boliches/brc/cerebro2.jpg",
-                    ],
-                  },
-                ]}
-                imageInterval={3000}
-                cyclesPerGroup={1}
-                pauseOnHover={true}
-                showControls={true}
-              />
-
-              <div className="col-span-2">
-                <BannerCard
-                  item={{
-                    id: "banner-grande",
-                    img: "/fotos/publicidad/youtube.jpg",
-                  }}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              {/* Repetición de banners debajo */}
-              <div className="grid grid-cols-3 mt-2 gap-2 pb-2">
-                <div className="col-span-2">
-                  <BannerCard
-                    item={{
-                      id: "banner-grande",
-                      img: "/fotos/boliches/brc/travel2.jpg",
-                    }}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-
-                <div className="col-span-1">
-                  <BannerCard
-                    item={{
-                      id: "banner-chico",
-                      img: "/fotos/publicidad/facebook.jpg",
-                    }}
-                  />
-                </div>
-              </div>
-              <div className=" flex justify-center gap-4 bg-black/30 p-2 rounded shadow text-sm text-white/90">
-                <h1>Bariloche At Night</h1>
-              </div>
-              {/* Imagen de boliches */}
-              <div>
-                <img
-                  className="w-full h-auto rounded shadow object-cover"
-                  src="/fotos/boliches/bolichesbrc.jpg"
-                  alt="Discotecas de Bariloche"
-                />
+              <div className="mt-2">
+                <BannerCard item={{ id: "youtube", img: "/fotos/publicidad/youtube.jpg" }} />
               </div>
 
               {/* MusicPlayer en mobile */}
